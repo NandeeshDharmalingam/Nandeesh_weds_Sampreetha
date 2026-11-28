@@ -10,7 +10,7 @@
 window.INVITE_CONFIG = {
 
   // first: who is named first on both pages, in the browser tab and in calendar entries. Write 'groom' or 'bride'.
-  couple: { groom: 'Nandeesh', bride: 'Sampreetha', first: 'groom' },
+  couple: { groom: 'Nandeesh', bride: 'Dr.Sampreetha', first: 'groom' },
 
   /* THE FAMILIES, shown under each name on the second page.
        relation  the small words before the parents, for example 'son of'.

@@ -13,10 +13,20 @@ Wedding eInvite/
 │  ├─ assets/audio/                PUT YOUR SONG HERE (music.mp3)
 │  └─ assets/, css/, js/           pictures and code used by the two invitations above
 ├─ sampreetha-side/                Sampreetha's family: exactly the same layout
-└─ gopuram-invite/                 the earlier single-folder version (delete it once you are happy with the two sides)
+└─ gopuram-invite/                 the earlier single-folder version, kept for reference (its config.js is not used by the two sides)
 ```
 
-The `config.js` of a side controls **both** invitations of that side. The two sides do not affect each other, so each family can have its own venue, time, parents and music. On Nandeesh's side Nandeesh is named first; on Sampreetha's side Sampreetha is named first (page 1, page 2 with her parents first, the browser tab and the calendar entries). The older designs at the top of the repository (`index.html`, `css`, `js`, `public`, `draw-a-heart`) are not touched.
+The `config.js` of a side controls **both** invitations of that side. The two sides do not affect each other, so each family can have its own venue, time, parents and music. On Nandeesh's side Nandeesh is named first; on Sampreetha's side Sampreetha is named first (page 1, page 2 with her parents first, the browser tab and the calendar entries). The first designs that used to sit at the top of this folder (`index.html`, `config.js`, `css`, `js`, `public`, `draw-a-heart`, `Ganesha` and the old `README.md`) were moved to `Wedding eInvite - not used`, next to this folder. The two invitations do not use them, so you can ignore that folder.
+
+**Which file to edit.** Only these; everything else can stay as it is:
+
+| You want to change | Edit this |
+| --- | --- |
+| Nandeesh's names, parents, dates, times, venues, wording, music | `nandeesh-side\config.js` |
+| Sampreetha's names, parents, dates, times, venues, wording, music | `sampreetha-side\config.js` |
+| Text sizes, and the bold date and time, on Sampreetha's second page | `sampreetha-side\css\styles.css`, section 4 |
+| Pictures | the `assets` folder of that side (same file name and size) |
+| Your song | `assets\audio\music.mp3` in that side |
 
 ## 2. See them on your computer
 
@@ -71,7 +81,11 @@ Write the parents the way you want them to appear, with `&` or `and` between the
 
 24-hour times: 9:30 AM is `'09:30'`, 12:00 noon is `'12:00'`, 4:00 PM is `'16:00'`, 7:30 PM is `'19:30'`. A line left as `''` shows "Details to follow", so leave it empty until the family confirms it. Every box that has a `date` also gets **Google Calendar** and **Apple / Outlook** buttons.
 
+**Adding a line to the Muhurtha or Reception box.** Each box has one spare line, `note`, shown at the bottom of the box under the venue. Write the words between the quotes, for example `note: 'Lunch will be served'`, then save. Nothing else needs changing. If you need more than one extra line, that needs a small change to the code.
+
 **Which boxes each invitation shows.** The `versions` block: `both` is the `muhurtha-reception` folder, `reception` is the `reception` folder. Each has its own `events` list (the boxes, in this order), the `invite` line under the names and the browser-tab `title`.
+
+**Text sizes on the second page.** Sampreetha's second page sets its sizes in `sampreetha-side\css\styles.css`, section 4 (search for `PAGE 2`). A size such as `clamp(1.08rem, 4.6vw, 1.32rem)` means: the smallest size on a small phone, growing with the width of the screen up to the largest size. Bigger numbers make the text bigger. The date and time of each box are in bold (`font-weight: 700`). Nandeesh's side keeps its own sizes.
 
 **Music.** No music is included; until you add a song, a soft built-in tune plays so the round button works. Save your song as `music.mp3` in that side's `assets/audio/` folder (use music you own or have permission to use, because the page is public). A "404" for `music.mp3` in the browser console is harmless. If the file has another name, change `music.src` in `config.js` (it starts with `../` because it is written from inside the invitation folders).
 
@@ -81,7 +95,7 @@ Write the parents the way you want them to appear, with `&` or `and` between the
 | --- | --- | --- |
 | `clouds.webp`, `gopuram.webp`, `leaves.webp` | the three layers of the first page | all the same tall canvas, 1355 x 2048 (gopuram and leaves transparent) |
 | `venkatramana.webp` | the logo above the names | transparent background |
-| `frame-top.webp`, `frame-tile.webp`, `frame-bottom.webp` | the temple doorway on the second page | all 1365 wide |
+| `frame-top.webp`, `frame-tile.webp`, `frame-bottom.webp` | the temple doorway on the second page of Nandeesh's side (Sampreetha's side does not use them) | all 1365 wide |
 | `share.jpg` | the picture in a WhatsApp link preview | 1200 x 630 |
 
 Use only artwork you have the right to publish.
@@ -93,6 +107,8 @@ Any host for plain files works, and each side folder can be hosted on its own: i
 - `https://nandeeshdharmalingam.github.io/Wedding/nandeesh-side/muhurtha-reception/` and `.../nandeesh-side/reception/`
 - `https://nandeeshdharmalingam.github.io/Wedding/sampreetha-side/muhurtha-reception/` and `.../sampreetha-side/reception/`
 
+The top address of the repository (`https://nandeeshdharmalingam.github.io/Wedding/`) does not show an invitation any more, so use these four links.
+
 GitHub Pages needs a public repository on the free plan (a private one needs a paid plan, or another host such as Cloudflare Pages), and the published pages are public either way. The remote and branch are called `Origin` and `Main` (with capitals):
 
 ```text
@@ -102,6 +118,8 @@ git push -u Origin Main
 ```
 
 For WhatsApp to show a picture in the link preview, change the line `<meta property="og:image" content="../assets/share.jpg">` in each of the four `index.html` files to the full address, for example `https://nandeeshdharmalingam.github.io/Wedding/nandeesh-side/assets/share.jpg`.
+
+**Credits.** The lettering is Cormorant Garamond and Great Vibes, released under the SIL Open Font License 1.1. The font files are in each side's `assets/fonts` folder.
 
 ## 5. If something looks wrong
 

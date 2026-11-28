@@ -1,8 +1,8 @@
 /* ============================================================================
    Puts the pieces together.
    1. The guest draws a heart.  2. The heart rises and settles between the two
-   names while the sky, the gopuram and the trees appear.  3. Scrolling lifts the
-   temple doorway (the two events) over the gopuram.
+   names while the sky, the gopuram and the trees appear.  3. Scrolling lifts page 2
+   (the two events) over the gopuram.
    Everything the guest reads comes from config.js.
    ========================================================================== */
 (function () {
@@ -42,8 +42,6 @@
   var gateEl = $('#gate');
   var drawCanvas = $('#draw');
   var spacer = $('#spacer');
-  var frame = $('#frame');
-  var invite = $('#invite');
 
   if ('scrollRestoration' in window.history) { window.history.scrollRestoration = 'manual'; }
   window.scrollTo(0, 0);
@@ -139,7 +137,7 @@
   }
 
   function iconRow(icon, build) {
-    var row = el('div', 'event__row');
+    var row = el('div', 'event__row event__row--' + icon);
     var ic = el('span', 'event__icon');
     ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-' + icon + '"/></svg>';
     row.appendChild(ic);
@@ -235,21 +233,6 @@
     } else {
       Array.prototype.forEach.call(items, function (n) { n.classList.add('is-in'); });
     }
-  }
-
-  /* ---------- page 2: the picture grows by whole pillar sections to fit the words ---------- */
-  var FRAME = { top: 770, tile: 378, bottom: 522, textTop: 436, bottomMargin: 398 };
-  var slack = 0; // spare cream space (px), shared out by the stylesheet: 30% above the events, 40% above the closing line
-  function sizeFrame() {
-    var fw = frame.offsetWidth;
-    if (!fw) { return; }
-    var u = fw / 1365;
-    var need = FRAME.textTop * u + (invite.offsetHeight - slack * 0.7) + FRAME.bottomMargin * u + 10;
-    var base = (FRAME.top + FRAME.bottom) * u;
-    var n = Math.max(2, Math.ceil((need - base) / (FRAME.tile * u)));
-    slack = Math.max(0, base + n * FRAME.tile * u - need);
-    frame.style.setProperty('--n', String(n));
-    invite.style.setProperty('--slack', slack.toFixed(1) + 'px');
   }
 
   /* ---------- page 1: one picture covers the screen; the gopuram sits just under the words and the trees start low ---------- */
@@ -448,20 +431,17 @@
   });
 
   measure();
-  sizeFrame();
   fitScene();
   var resizeTimer = 0;
   window.addEventListener('resize', function () {
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(function () {
       measure();
-      sizeFrame();
       fitScene();
       update();
     }, 150);
   });
-  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function () { sizeFrame(); fitScene(); measure(); }); }
-  if ('ResizeObserver' in window) { new ResizeObserver(sizeFrame).observe(invite); }
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function () { fitScene(); measure(); }); }
 
   // Add ?skip to the address to go straight to the invitation (handy for checking page 2).
   if (skip) {

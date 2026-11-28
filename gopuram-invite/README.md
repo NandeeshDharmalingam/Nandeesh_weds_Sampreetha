@@ -187,7 +187,7 @@ The simplest way is **GitHub Pages**, using the repository you already have (`We
 
 Every time you change `config.js` or a picture, commit and push again, wait a minute and refresh.
 
-The first design (the `index.html` at the top of the repository and the `draw-a-heart` folder) is not touched. If you want the gopuram invitation at the main address instead, copy the **contents** of this folder into the top of the repository (or into `wedding-gh-pages`) instead of the folder itself, and the links become `.../` and `.../reception.html`.
+The first design (the `index.html`, `css`, `js`, `public` and `draw-a-heart` that used to sit at the top of the repository) was moved to the folder `Wedding eInvite - not used`, next to this one. If you want the gopuram invitation at the main address instead, copy the **contents** of this folder into the top of the repository (or into `wedding-gh-pages`) instead of the folder itself, and the links become `.../` and `.../reception.html`.
 
 **Link preview in WhatsApp.** WhatsApp shows a picture only if it is given the **full** web address of it. After you publish, open `index.html` and `reception.html`, find the line
 
